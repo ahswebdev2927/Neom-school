@@ -11,6 +11,10 @@ export const metadata = {
 };
 
 export default function BlogPage() {
+  const sortedBlogPosts = [...blogPosts].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  );
+
   return (
     <div className="bg-gray-50 min-h-screen py-16">
       <div className="container-custom mx-auto px-4">
@@ -22,7 +26,7 @@ export default function BlogPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {blogPosts.map((post) => (
+          {sortedBlogPosts.map((post) => (
             <div key={post.id} className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
               <div className="relative h-60 w-full">
                 <Image
