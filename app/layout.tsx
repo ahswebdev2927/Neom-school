@@ -56,7 +56,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${nunitoSans.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${poppins.variable} ${nunitoSans.variable}`}
+    >
       <body>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-G1ZEMP3LG1"
